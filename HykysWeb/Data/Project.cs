@@ -8,6 +8,7 @@ public enum ProjectStatus
 
 public enum LinkKind
 {
+    Live,
     Download,
     Source,
     External
@@ -16,6 +17,9 @@ public enum LinkKind
 public sealed record ProjectLink(string Label, string Url, LinkKind Kind);
 
 public sealed record ProjectImage(string Src, string Alt);
+
+/// <summary>One step of the "how it works" diagram.</summary>
+public sealed record ProjectPart(string Name, string Text, string Tech);
 
 public sealed record Project
 {
@@ -28,8 +32,17 @@ public sealed record Project
     public required IReadOnlyList<string> Tech { get; init; }
     public required IReadOnlyList<string> Description { get; init; }
 
-    public string? Started { get; init; }
+    /// <summary>Day of the first commit, or the first day of the month when only the month is known.</summary>
+    public DateOnly? StartedOn { get; init; }
+
+    /// <summary>Set for finished projects. Projects in development count it from <see cref="StartedOn"/>.</summary>
     public string? Duration { get; init; }
+
+    public string? Framework { get; init; }
+
+    /// <summary>Public GitHub repository as "owner/name".</summary>
+    public string? Repository { get; init; }
+
     public string? Version { get; init; }
     public string? Cover { get; init; }
 
@@ -42,6 +55,8 @@ public sealed record Project
     public bool PortraitGallery { get; init; }
 
     public IReadOnlyList<string> Features { get; init; } = [];
+    public IReadOnlyList<TechGroup> Stack { get; init; } = [];
+    public IReadOnlyList<ProjectPart> Parts { get; init; } = [];
     public IReadOnlyList<ProjectLink> Links { get; init; } = [];
     public IReadOnlyList<ProjectImage> Gallery { get; init; } = [];
 
@@ -49,6 +64,8 @@ public sealed record Project
 
     public string StatusLabel => Status == ProjectStatus.InDevelopment ? "ve vývoji" : "dokončeno";
 
-    /// <summary>Year part of <see cref="Started"/> ("4/2025" → "2025").</summary>
-    public string? Year => Started?.Split('/')[^1];
+    public string? Started => StartedOn is { } date ? $"{date.Month}/{date.Year}" : null;
+
+    public string? DevelopmentTime =>
+        Duration ?? (StartedOn is { } date ? CzechTime.Between(date, DateOnly.FromDateTime(DateTime.Today)) : null);
 }

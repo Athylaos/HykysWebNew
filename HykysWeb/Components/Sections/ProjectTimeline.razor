@@ -1,0 +1,63 @@
+@attribute [StreamRendering]
+@inject GitHubService GitHub
+
+<dl class="timeline @(Project.Status == ProjectStatus.InDevelopment ? "open" : null)">
+    @if (Project.Started is not null)
+    {
+        <div><dt>začátek</dt><dd>@Project.Started</dd></div>
+    }
+    @if (Project.Framework is not null)
+    {
+        <div><dt>hlavní framework</dt><dd>@Project.Framework</dd></div>
+    }
+    @if (Project.Repository is not null && (loading || activity is not null))
+    {
+        <div>
+            <dt>commity na GitHubu</dt>
+            <dd>
+                @if (activity is null)
+                {
+                    <text>…</text>
+                }
+                else
+                {
+                    <a href="https://github.com/@Project.Repository/commits" target="_blank" rel="noopener">@activity.Commits</a>
+                    <small>poslední @CzechTime.Ago(DateOnly.FromDateTime(activity.LastCommit.LocalDateTime), DateOnly.FromDateTime(DateTime.Today))</small>
+                }
+            </dd>
+        </div>
+    }
+    @if (Project.DevelopmentTime is not null)
+    {
+        <div>
+            <dt>doba vývoje</dt>
+            <dd>
+                @Project.DevelopmentTime
+                @if (Project.Status == ProjectStatus.InDevelopment)
+                {
+                    <small>a pokračuje</small>
+                }
+            </dd>
+        </div>
+    }
+</dl>
+
+@code {
+    [Parameter, EditorRequired] public Project Project { get; set; } = null!;
+
+    private RepositoryActivity? activity;
+    private bool loading;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        activity = null;
+        if (Project.Repository is null)
+        {
+            return;
+        }
+
+        loading = true;
+        activity = await GitHub.GetActivityAsync(Project.Repository);
+        loading = false;
+    }
+}

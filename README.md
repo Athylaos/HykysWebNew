@@ -8,3 +8,9 @@ dotnet run --project HykysWeb
 ```
 
 `appsettings*.json` (kromě `appsettings.example.json`) nejsou v repu – obsahují hesla a IP adresy.
+
+## Soubory ke stažení
+
+Instalátory a další velké soubory nejsou v repu. Nahraj je na server do libovolné složky
+a nastav její cestu v `appsettings.json` → `Files:Path`. Web je pak servíruje na `/files/…`
+(např. `/files/RJ_Installer.exe`). Očekávané názvy: `BookLib.apk`, `RJ_Installer.exe`, `SSS_Installer.exe`.

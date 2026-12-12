@@ -177,6 +177,7 @@ code, kbd, pre { font-family: var(--font-mono); font-size: 0.9em; }
 }
 
 .link-arrow::after { content: " →"; }
+.link-back::before { content: "← "; }
 
 /* Error pages */
 

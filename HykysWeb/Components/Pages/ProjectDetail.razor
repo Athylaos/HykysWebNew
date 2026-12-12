@@ -1,0 +1,170 @@
+@page "/projects/{Slug}"
+@inject NavigationManager Navigation
+
+@if (project is not null)
+{
+    var next = ProjectCatalog.Next(project);
+    var hasMedia = project.YouTubeId is not null;
+
+    <PageTitle>@project.Name – David Hykyš</PageTitle>
+
+    <section class="tone-base">
+        <div class="container head">
+            <a class="link-back meta" href="projects">Projekty</a>
+
+            <div class="intro">
+                <h1>@project.Name</h1>
+                <p class="lead">@project.Tagline</p>
+
+                @if (project.Links.Count > 0)
+                {
+                    <ProjectLinks Links="project.Links" />
+                }
+            </div>
+
+            <dl class="overview">
+                <div><dt>stav</dt><dd><StatusTag Project="project" /></dd></div>
+                <div><dt>platforma</dt><dd>@project.Platform</dd></div>
+                <div><dt>postavené na</dt><dd>@string.Join(", ", project.Tech)</dd></div>
+            </dl>
+        </div>
+
+        <div class="container visual">
+            @if (project.Slug == "Pinula")
+            {
+                <div class="stage stage-devices"><PinulaDevices /></div>
+            }
+            else if (project.PortraitGallery)
+            {
+                <div class="stage stage-phones">
+                    @foreach (var image in project.Gallery)
+                    {
+                        <a href="@image.Src" target="_blank" rel="noopener"><img src="@image.Src" alt="@image.Alt" /></a>
+                    }
+                </div>
+            }
+            else if (project.Platform == "Web")
+            {
+                <div class="stage stage-browser">
+                    <div class="browser"><img src="@project.Thumbnail" alt="Úvodní stránka webu" /></div>
+                </div>
+            }
+            else
+            {
+                <img class="cover" src="@project.Cover" alt="" />
+            }
+        </div>
+    </section>
+
+    <section class="section tone-warm" aria-labelledby="about-title">
+        <div class="container">
+            <div class="about">
+                <h2 id="about-title">O projektu</h2>
+                <div class="about-text">
+                    @foreach (var paragraph in project.Description)
+                    {
+                        <p>@paragraph</p>
+                    }
+                </div>
+            </div>
+
+            <div class="history">
+                <ProjectTimeline Project="project" />
+            </div>
+
+            <div class="scope">
+                <h3>Co umí</h3>
+                <div class="scope-body">
+                    <Brace />
+                    <ul class="features">
+                        @foreach (var feature in project.Features)
+                        {
+                            <li>@feature</li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section tone-base" aria-labelledby="parts-title">
+        <div class="container">
+            <h2 id="parts-title">Jak to funguje</h2>
+            @if (project.Slug == "Pinula")
+            {
+                <div class="layers-on-base"><PinulaLayers /></div>
+            }
+            else
+            {
+                <ol class="parts">
+                    @foreach (var part in project.Parts)
+                    {
+                        <li>
+                            <strong>@part.Name</strong>
+                            <p>@part.Text</p>
+                            <span>@part.Tech</span>
+                        </li>
+                    }
+                </ol>
+            }
+        </div>
+    </section>
+
+    <section class="section tone-warm stack" aria-labelledby="stack-title">
+        <div class="container">
+            <h2 id="stack-title">Použité technologie</h2>
+            <TechTree Groups="project.Stack" Columns="Math.Min(project.Stack.Count, 4)" />
+        </div>
+    </section>
+
+    @if (hasMedia)
+    {
+        <section class="section tone-dark" aria-labelledby="media-title">
+            <div class="container @(project.PortraitGallery ? "media-portrait" : null)">
+                <h2 id="media-title">Ukázka</h2>
+
+                <div class="media">
+                    <div class="video">
+                        <iframe src="https://www.youtube-nocookie.com/embed/@project.YouTubeId?rel=0"
+                                title="@project.Name – video"
+                                loading="lazy"
+                                allow="encrypted-media; picture-in-picture; fullscreen"
+                                allowfullscreen></iframe>
+                    </div>
+
+                    @if (!project.PortraitGallery)
+                    {
+                        @foreach (var image in project.Gallery)
+                        {
+                            <a class="shot" href="@image.Src" target="_blank" rel="noopener">
+                                <img src="@image.Src" alt="@image.Alt" loading="lazy" />
+                            </a>
+                        }
+                    }
+                </div>
+            </div>
+        </section>
+    }
+
+    <section class="next tone-base">
+        <div class="container">
+            <p class="meta">Další projekt</p>
+            <a class="link-arrow" href="@next.Url">@next.Name</a>
+        </div>
+    </section>
+}
+
+@code {
+    [Parameter] public string Slug { get; set; } = "";
+
+    private Project? project;
+
+    protected override void OnParametersSet()
+    {
+        project = ProjectCatalog.Find(Slug);
+        if (project is null)
+        {
+            Navigation.NotFound();
+        }
+    }
+}

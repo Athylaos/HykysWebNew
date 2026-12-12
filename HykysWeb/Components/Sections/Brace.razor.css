@@ -1,0 +1,4 @@
+.brace { align-self: stretch; width: 36px; height: 100%; overflow: visible; }
+.brace path { fill: none; stroke: var(--accent); stroke-width: 3; vector-effect: non-scaling-stroke; }
+
+@media (max-width: 900px) { .brace { width: 18px; } }

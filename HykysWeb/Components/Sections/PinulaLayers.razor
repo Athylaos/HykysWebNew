@@ -1,0 +1,39 @@
+<div class="layers">
+    <div class="layer layer-client">
+        <strong>Klient</strong>
+        <p>To, co vidíš a na co klikáš. Celá aplikace běží přímo v prohlížeči.</p>
+        <span class="tech">Blazor WebAssembly, Bootstrap 5</span>
+    </div>
+
+    <div class="wire wire-http"><span>HTTPS, přihlášení přes JWT</span></div>
+
+    <div class="layer layer-api">
+        <strong>API</strong>
+        <div class="inner">
+            <div>
+                <strong>Endpointy</strong>
+                <p>Přijmou požadavek a ověří, kdo se ptá.</p>
+                <span class="tech">ASP.NET Core Minimal API</span>
+            </div>
+            <div>
+                <strong>Služby</strong>
+                <p>Pravidla aplikace: zásoby, výživa, překlady, obrázky.</p>
+                <span class="tech">C#, Mapster, SkiaSharp</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="wire wire-db"><span>EF Core</span></div>
+
+    <div class="layer layer-db">
+        <strong>Databáze</strong>
+        <p>Recepty, suroviny a domácnosti. Názvy jsou uložené česky i anglicky.</p>
+        <span class="tech">PostgreSQL 16, jsonb</span>
+    </div>
+
+    <div class="layer layer-shared">
+        <strong>Sdílený projekt</strong>
+        <p>Společná domluva, jak vypadají data. Používá ji klient i API, takže si vždycky rozumí.</p>
+        <span class="tech">DTO, typovaní HTTP klienti</span>
+    </div>
+</div>

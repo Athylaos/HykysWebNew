@@ -1,0 +1,53 @@
+/* Layers: the shared project stands next to both the client and the API */
+
+.layers {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    grid-template-areas:
+        "client shared"
+        "http   shared"
+        "api    shared"
+        "ef     ."
+        "db     .";
+    column-gap: 0.75rem;
+}
+
+.layer { padding: 1rem 1.15rem; background: var(--layer-bg, #EDE8E6); border-radius: var(--radius); }
+.layer strong { font: 600 1rem/1.4 var(--font-mono); letter-spacing: -0.03em; }
+.layer p { max-width: 62ch; margin: 0.15rem 0 0.4rem; color: var(--ink-2); font-size: 0.9375rem; line-height: 1.45; }
+
+.layer-client { grid-area: client; }
+.layer-api { grid-area: api; background: var(--accent); color: var(--on-accent); }
+.layer-db { grid-area: db; }
+.wire-http { grid-area: http; }
+.wire-db { grid-area: ef; }
+
+.layer-shared {
+    grid-area: shared;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: none;
+    border: 2px dashed var(--accent);
+}
+
+.inner { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 0.6rem; }
+.inner > div { padding: 0.7rem 0.85rem; background: #EDE8E6; border-radius: 2px; color: var(--ink); }
+
+.tech { display: block; font: 500 var(--fs-meta)/1.5 var(--font-mono); color: var(--accent); }
+
+.wire { display: flex; align-items: center; gap: 0.75rem; height: 2.75rem; padding-left: 1.5rem; }
+.wire::before { content: ""; width: 3px; height: 100%; background: var(--accent); }
+.wire span { font: 500 var(--fs-meta)/1.4 var(--font-mono); color: var(--ink-2); }
+
+@media (max-width: 720px) {
+    .layers {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "client" "http" "api" "ef" "db" "shared";
+    }
+    .layer-shared { margin-top: 1rem; }
+}
+
+@media (max-width: 480px) {
+    .inner { grid-template-columns: minmax(0, 1fr); }
+}

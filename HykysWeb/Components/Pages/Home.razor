@@ -52,7 +52,7 @@
 
         <div class="scope">
             <h3>Web</h3>
-            @Brace
+            <Brace />
             <div class="scope-body">
                 <p>
                     Webové aplikace dělám celé: databázi, server i to, co vidíš v prohlížeči. Všechno v C# a .NET,
@@ -71,7 +71,7 @@
 
         <div class="scope">
             <h3>Mobil <br />a desktop</h3>
-            @Brace
+            <Brace />
             <div class="scope-body scope-split">
                 <div>
                     <p>
@@ -91,7 +91,7 @@
 
         <div class="scope">
             <h3>Hry</h3>
-            @Brace
+            <Brace />
             <div class="scope-body">
                 <p>2D a 3D hry v Unity, včetně vlastní grafiky.</p>
                 <div class="shots">
@@ -115,7 +115,7 @@
 
         <div class="scope">
             <h3>Server</h3>
-            @Brace
+            <Brace />
             <div class="scope-body">
                 <p>
                     Doma mi běží vlastní server. Zvenku se na něj chodí dvěma cestami: něco vede přes Oracle Cloud,
@@ -177,7 +177,7 @@
                 <li class="commit">
                     <img class="node-logo" src="@project.Logo" alt="" width="44" height="44" loading="lazy" />
                     <div class="commit-body">
-                        <h3><a href="@project.Url">@project.Name</a> <span class="when">@(project.Started ?? "teď")</span></h3>
+                        <h3><a href="@project.Url">@project.Name</a> <span class="when">@(project.Status == ProjectStatus.InDevelopment ? "teď" : project.Started)</span></h3>
                         <p>@text</p>
                     </div>
                 </li>
@@ -189,7 +189,7 @@
 <section id="technologie" class="section tone-base" aria-labelledby="tech-title">
     <div class="container">
         <h2 id="tech-title">Technologie</h2>
-        <TechTree />
+        <TechTree Groups="TechStack.All" />
     </div>
 </section>
 
@@ -210,9 +210,6 @@
             <svg class="split-wide" viewBox="0 0 40 100" preserveAspectRatio="none"><path d="M0 50 C24 50 16 25 40 25 M0 50 C24 50 16 75 40 75" /></svg>
             <svg class="split-tall" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M50 0 C50 24 25 16 25 40 M50 0 C50 24 75 16 75 40" /></svg>
         </div>;
-
-    private static readonly RenderFragment Brace =
-        @<svg class="brace" viewBox="0 0 24 100" preserveAspectRatio="none" aria-hidden="true"><path d="M22 1 C13 1 12 3 12 9 L12 42 C12 48 10 50 2 50 C10 50 12 52 12 58 L12 91 C12 97 13 99 22 99" /></svg>;
 
     private static readonly (string Slug, string Text)[] Milestones =
     [

@@ -1,11 +1,13 @@
-.tree { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem; }
+.tree { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); column-gap: 3rem; }
+
+/* Rows are shared between neighbours, so items line up even when a note wraps */
+.folder { display: grid; grid-row: span var(--rows); grid-template-rows: subgrid; padding-bottom: 3rem; }
 
 h3 { margin: 0; font-family: var(--font-mono); font-size: 1.375rem; letter-spacing: -0.05em; }
 
-ul { margin: 0; padding: 0 0 0 0.5rem; list-style: none; }
+ul { display: grid; grid-row: span calc(var(--rows) - 1); grid-template-rows: subgrid; margin: 0; padding: 0 0 0 0.5rem; list-style: none; }
 
-/* Fixed minimum keeps items without a note aligned with their neighbours */
-li { position: relative; min-height: 3.3125rem; padding: 0.6rem 0 0 1.75rem; line-height: 1.4; }
+li { position: relative; padding: 0.6rem 0 0 1.75rem; line-height: 1.4; }
 
 /* Tree lines: vertical trunk and a short branch to every item */
 li::before, li::after { content: ""; position: absolute; left: 0; background: var(--accent); }
@@ -17,4 +19,4 @@ strong { display: block; font: 500 1rem/1.4 var(--font-mono); letter-spacing: -0
 span { display: block; font-size: 0.9375rem; color: var(--ink-2); }
 
 @media (max-width: 900px) { .tree { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .tree { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; } }
+@media (max-width: 560px) { .tree { grid-template-columns: minmax(0, 1fr); } }

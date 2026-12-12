@@ -1,12 +1,12 @@
-<div class="tree">
-    @foreach (var (group, items) in Groups)
+<div class="tree" style="--columns: @Columns; --rows: @(Groups.Max(g => g.Items.Count) + 1)">
+    @foreach (var group in Groups)
     {
         <section class="folder">
-            <h3>@group</h3>
+            <h3>@group.Name</h3>
             <ul>
-                @foreach (var (name, usedIn) in items)
+                @foreach (var item in group.Items)
                 {
-                    <li><strong>@name</strong>@if (usedIn is not null) { <span>@usedIn</span> }</li>
+                    <li><strong>@item.Name</strong>@if (item.Note is not null) { <span>@item.Note</span> }</li>
                 }
             </ul>
         </section>
@@ -14,48 +14,6 @@
 </div>
 
 @code {
-    private static readonly (string Group, (string Name, string? UsedIn)[] Items)[] Groups =
-    [
-        ("Backend",
-        [
-            ("C# a .NET 10", "skoro všechno tady"),
-            ("ASP.NET Core Minimal API", "Pinula"),
-            ("Entity Framework Core", "Pinula"),
-            ("JWT přihlašování", "Pinula")
-        ]),
-        ("Frontend",
-        [
-            ("Blazor WebAssembly", "Pinula"),
-            ("Blazor Server", "tenhle web"),
-            ("HTML a CSS", "tenhle web, Pinula"),
-            ("Bootstrap 5", "Pinula")
-        ]),
-        ("Databáze",
-        [
-            ("PostgreSQL", "Pinula"),
-            ("SQLite", "testy Pinuly"),
-            ("MySQL", null)
-        ]),
-        ("Mobil a hry",
-        [
-            (".NET MAUI", "BookLib"),
-            ("Unity", "Robo's Jwlry, Shoot Ship Squadron"),
-            ("Blender", "3D modely"),
-            ("Aseprite", "pixel art")
-        ]),
-        ("Server",
-        [
-            ("Proxmox a Linux", "domácí server"),
-            ("Docker Compose", "Pinula, server"),
-            ("Cloudflare Tunnel", "server služby"),
-            ("Oracle Cloud", "reverse proxy")
-        ]),
-        ("Testy a nástroje",
-        [
-            ("xUnit", "Pinula"),
-            ("GitHub Actions", "Pinula"),
-            ("Git", null),
-            ("Rider", null)
-        ])
-    ];
+    [Parameter, EditorRequired] public IReadOnlyList<TechGroup> Groups { get; set; } = [];
+    [Parameter] public int Columns { get; set; } = 3;
 }
