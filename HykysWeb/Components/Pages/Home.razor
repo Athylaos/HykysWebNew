@@ -1,7 +1,224 @@
-﻿@page "/"
+@page "/"
+@inject IWebHostEnvironment Env
 
-<PageTitle>Home</PageTitle>
+<PageTitle>David Hykyš</PageTitle>
 
-<h1>Hello, world!</h1>
+<section class="hero tone-base">
+    <div class="container hero-inner">
+        <h1>David Hykyš<span class="hero-dot" aria-hidden="true">.</span><span class="caret" aria-hidden="true"></span></h1>
 
-Welcome to your new app.
+        <p class="hero-lead">
+            Student IT v Praze. Píšu webové aplikace, serverový backend, mobilní aplikace a hry v Unity.
+        </p>
+
+        <nav class="complete" aria-label="Kam dál">
+            <a href="projects">Projekty</a>
+            <a href="#co-delam">Co dělám</a>
+            <a href="#technologie">Technologie</a>
+            <a href="#kontakt">Kontakt</a>
+        </nav>
+
+        <div class="portrait">
+            @if (Env.WebRootFileProvider.GetFileInfo(Photo).Exists)
+            {
+                <img src="@Photo" alt="David Hykyš" />
+            }
+            else
+            {
+                <svg viewBox="-1 -1 7 8.75" aria-hidden="true">
+                    @foreach (var (x, y) in Identicon)
+                    {
+                        <rect x="@x" y="@y" width="1.02" height="1.02" />
+                    }
+                </svg>
+            }
+        </div>
+    </div>
+
+    <div class="container">
+        <dl class="facts" aria-label="Přehled">
+            <div><dt>stack</dt><dd>C#, .NET 10, Blazor, .NET MAUI</dd></div>
+            <div><dt>hry</dt><dd>Unity (2D i 3D), Blender, Aseprite</dd></div>
+            <div><dt>data</dt><dd>PostgreSQL, MySQL, SQLite, EF Core</dd></div>
+            <div><dt>server</dt><dd>Proxmox Linux + Oracle VPS</dd></div>
+            <div><dt>škola</dt><dd>SPŠ Františka Křižíka, obor IT</dd></div>
+        </dl>
+    </div>
+</section>
+
+<section id="co-delam" class="section tone-warm" aria-labelledby="work-title">
+    <div class="container">
+        <h2 id="work-title">Co dělám</h2>
+
+        <div class="scope">
+            <h3>Web</h3>
+            @Brace
+            <div class="scope-body">
+                <p>
+                    Webové aplikace dělám celé: databázi, server i to, co vidíš v prohlížeči. Všechno v C# a .NET,
+                    na stránky používám Blazor. Takhle je napsaný i tenhle web.
+                </p>
+                <ul class="parts">
+                    <li><strong>Blazor</strong><span>stránky a formuláře</span></li>
+                    <li><strong>ASP.NET Core</strong><span>server a API</span></li>
+                    <li><strong>EF Core</strong><span>práce s databází</span></li>
+                    <li><strong>PostgreSQL</strong><span>uložená data</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <PinulaShowcase />
+
+        <div class="scope">
+            <h3>Mobil <br />a desktop</h3>
+            @Brace
+            <div class="scope-body scope-split">
+                <div>
+                    <p>
+                        Aplikace v .NET MAUI, kde jeden kód v C# běží na telefonu i na počítači. Třeba
+                        <a href="projects/BookLib">BookLib</a>, organizér domácí knihovny pro Android.
+                    </p>
+                    <ul class="parts">
+                        <li><strong>.NET MAUI</strong><span>jeden kód pro víc zařízení</span></li>
+                        <li><strong>JSON</strong><span>knihy uložené přímo v telefonu</span></li>
+                    </ul>
+                </div>
+                <a class="phone" href="projects/BookLib">
+                    <img src="img/projects/booklib/library.webp" alt="Seznam knih v aplikaci BookLib" loading="lazy" />
+                </a>
+            </div>
+        </div>
+
+        <div class="scope">
+            <h3>Hry</h3>
+            @Brace
+            <div class="scope-body">
+                <p>2D a 3D hry v Unity, včetně vlastní grafiky.</p>
+                <div class="shots">
+                    <a href="projects/RobosJwlry">
+                        <img src="img/projects/robos-jwlry/ingame.webp" alt="" loading="lazy" />
+                        <strong>Robo's Jwlry</strong><span>2D těžební hra v pixel artu</span>
+                    </a>
+                    <a href="projects/ShootShipSquadron">
+                        <img src="img/projects/shoot-ship-squadron/hero.webp" alt="" loading="lazy" />
+                        <strong>Shoot Ship Squadron</strong><span>3D vesmírná střílečka</span>
+                    </a>
+                </div>
+                <ul class="parts">
+                    <li><strong>Unity</strong><span>herní engine</span></li>
+                    <li><strong>C#</strong><span>pravidla a chování</span></li>
+                    <li><strong>Blender</strong><span>3D modely</span></li>
+                    <li><strong>Aseprite</strong><span>pixel art</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="scope">
+            <h3>Server</h3>
+            @Brace
+            <div class="scope-body">
+                <p>
+                    Doma mi běží vlastní server. Zvenku se na něj chodí dvěma cestami: něco vede přes Oracle Cloud,
+                    něco přes Cloudflare.
+                </p>
+                <div class="route">
+                    <div class="stop"><strong>Internet</strong><span>ty a tvůj prohlížeč</span></div>
+                    @Split
+                    <div class="gates">
+                        <div class="stop"><strong>Oracle Cloud</strong><span>můj malý server v cloudu, který předává provoz domů</span></div>
+                        <div class="stop"><strong>Cloudflared</strong><span>šifrovaný tunel od Cloudflare, vede tudy třeba Pinula</span></div>
+                    </div>
+                    <div class="merge">@Split</div>
+                    <div class="stop stop-home">
+                        <strong>Proxmox</strong><span>server u mě doma</span>
+                        <ul>
+                            <li><strong>Pinula</strong><span>recepty</span></li>
+                            <li><strong>Nextcloud</strong><span>soubory</span></li>
+                            <li><strong>Minecraft</strong><span>herní server</span></li>
+                            <li><strong>Guacamole</strong><span>vzdálená plocha</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section tone-dark" aria-labelledby="about-title">
+    <div class="container about-inner">
+        <h2 id="about-title">Od Pythonu<br />k C# .NET</h2>
+
+        <ol class="graph">
+            <li class="commit">
+                <span class="node" aria-hidden="true"></span>
+                <div class="commit-body">
+                    <h3>Python</h3>
+                    <p>Začínal jsem s ním už na základní škole.</p>
+                </div>
+            </li>
+            <li class="commit commit-fork">
+                <svg class="fork" viewBox="0 0 40 44" aria-hidden="true"><path d="M1 0 C1 26 39 14 39 44" /></svg>
+                <span class="node node-side" aria-hidden="true"></span>
+                <div class="commit-body">
+                    <h3>C++, Java, PHP, JavaScript <span class="branch">škola</span></h3>
+                    <p>Na střední se to rozdvojilo. Studuju obor IT na SPŠ Františka Křižíka v Praze a tyhle jazyky jsou odtud.</p>
+                </div>
+            </li>
+            <li class="commit">
+                <span class="node" aria-hidden="true"></span>
+                <div class="commit-body">
+                    <h3>C# a .NET <span class="branch branch-main">vlastní projekty</span></h3>
+                    <p>Ve volném čase píšu v tomhle a zůstávám u toho.</p>
+                </div>
+            </li>
+            @foreach (var (slug, text) in Milestones)
+            {
+                var project = ProjectCatalog.Find(slug)!;
+                <li class="commit">
+                    <img class="node-logo" src="@project.Logo" alt="" width="44" height="44" loading="lazy" />
+                    <div class="commit-body">
+                        <h3><a href="@project.Url">@project.Name</a> <span class="when">@(project.Started ?? "teď")</span></h3>
+                        <p>@text</p>
+                    </div>
+                </li>
+            }
+        </ol>
+    </div>
+</section>
+
+<section id="technologie" class="section tone-base" aria-labelledby="tech-title">
+    <div class="container">
+        <h2 id="tech-title">Technologie</h2>
+        <TechTree />
+    </div>
+</section>
+
+@code {
+    // Portrait photo (4:5). Until the file exists, a generated identicon takes its place.
+    private const string Photo = "img/me.webp";
+
+    private static readonly string[] IdenticonRows = ["#.#.#", ".###.", "##.##", "#.#.#", ".###.", "##.##", "..#.."];
+
+    private static readonly (int X, int Y)[] Identicon =
+        IdenticonRows.SelectMany((row, y) => row.Select((cell, x) => (cell, x, y)))
+            .Where(c => c.cell == '#')
+            .Select(c => (c.x, c.y))
+            .ToArray();
+
+    private static readonly RenderFragment Split =
+        @<div class="split" aria-hidden="true">
+            <svg class="split-wide" viewBox="0 0 40 100" preserveAspectRatio="none"><path d="M0 50 C24 50 16 25 40 25 M0 50 C24 50 16 75 40 75" /></svg>
+            <svg class="split-tall" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M50 0 C50 24 25 16 25 40 M50 0 C50 24 75 16 75 40" /></svg>
+        </div>;
+
+    private static readonly RenderFragment Brace =
+        @<svg class="brace" viewBox="0 0 24 100" preserveAspectRatio="none" aria-hidden="true"><path d="M22 1 C13 1 12 3 12 9 L12 42 C12 48 10 50 2 50 C10 50 12 52 12 58 L12 91 C12 97 13 99 22 99" /></svg>;
+
+    private static readonly (string Slug, string Text)[] Milestones =
+    [
+        ("ShootShipSquadron", "Rád hraju hry, tak jsem si chtěl zkusit nějakou udělat. První vyšla ve 3D."),
+        ("RobosJwlry", "Druhá hra, tentokrát 2D a o dost větší."),
+        ("BookLib", "Aplikace na knihy, protože mi žádná hotová nevyhovovala."),
+        ("Pinula", "Nejradši dělám věci, které ještě nikdo neudělal, nebo které nesplňují moje požadavky.")
+    ];
+}

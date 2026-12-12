@@ -1,0 +1,112 @@
+@inject IWebHostEnvironment Env
+
+<article class="pinula">
+    <header class="pinula-head">
+        <img src="@Pinula.Logo" alt="" width="64" height="64" />
+        <div>
+            <h4>Pinula</h4>
+            <p>Můj hlavní projekt: recepty, spíž, nákupy a jídelníček pro celou domácnost.</p>
+        </div>
+    </header>
+
+    <div class="pinula-intro">
+        <div class="pinula-text">
+            <p>
+                Domácnost sdílí jednu spíž, jeden kalendář jídel a jeden nákupní seznam. Když naplánuješ večeři, Pinula
+                pro ni vyhradí suroviny, kterým nejdřív končí trvanlivost, a co chybí, připíše na seznam. U receptů sama
+                spočítá kalorie a živiny. Funguje v prohlížeči na počítači i na telefonu.
+            </p>
+
+            <dl class="ops">
+                <div><dt>Provoz</dt><dd>Docker Compose na mém Proxmoxu</dd></div>
+                <div><dt>Testy</dt><dd>xUnit, spouští je GitHub Actions</dd></div>
+                <div><dt>Napojení</dt><dd>DeepL, Open Food Facts, Resend</dd></div>
+            </dl>
+
+            <p class="links">
+                <a class="link-arrow" href="@Pinula.Url">Víc o Pinule</a>
+                <a class="link-arrow" href="https://github.com/Athylaos/Pinula" target="_blank" rel="noopener">Zdrojový kód</a>
+            </p>
+        </div>
+
+        <div class="devices">
+            <div class="desktop">
+                <div class="desktop-bar" aria-hidden="true"><span>pinula.app</span></div>
+                <div class="screen">
+                    @if (Exists(DesktopShot))
+                    {
+                        <img src="@DesktopShot" alt="Pinula v prohlížeči na počítači" loading="lazy" />
+                    }
+                    else
+                    {
+                        <img class="screen-logo" src="@Pinula.Logo" alt="" loading="lazy" />
+                    }
+                </div>
+            </div>
+            <div class="phone">
+                <div class="screen">
+                    @if (Exists(PhoneShot))
+                    {
+                        <img src="@PhoneShot" alt="Pinula na telefonu" loading="lazy" />
+                    }
+                    else
+                    {
+                        <img class="screen-logo" src="@Pinula.Logo" alt="" loading="lazy" />
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h5>Z jakých vrstev se skládá</h5>
+
+    <div class="layers">
+        <div class="layer layer-client">
+            <strong>Klient</strong>
+            <p>To, co vidíš a na co klikáš. Celá aplikace běží přímo v prohlížeči.</p>
+            <span class="tech">Blazor WebAssembly, Bootstrap 5</span>
+        </div>
+
+        <div class="wire wire-http"><span>HTTPS, přihlášení přes JWT</span></div>
+
+        <div class="layer layer-api">
+            <strong>API</strong>
+            <div class="inner">
+                <div>
+                    <strong>Endpointy</strong>
+                    <p>Přijmou požadavek a ověří, kdo se ptá.</p>
+                    <span class="tech">ASP.NET Core Minimal API</span>
+                </div>
+                <div>
+                    <strong>Služby</strong>
+                    <p>Pravidla aplikace: zásoby, výživa, překlady, obrázky.</p>
+                    <span class="tech">C#, Mapster, SkiaSharp</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="wire wire-db"><span>EF Core</span></div>
+
+        <div class="layer layer-db">
+            <strong>Databáze</strong>
+            <p>Recepty, suroviny a domácnosti. Názvy jsou uložené česky i anglicky.</p>
+            <span class="tech">PostgreSQL 16, jsonb</span>
+        </div>
+
+        <div class="layer layer-shared">
+            <strong>Sdílený projekt</strong>
+            <p>Společná domluva, jak vypadají data. Používá ji klient i API, takže si vždycky rozumí.</p>
+            <span class="tech">DTO, typovaní HTTP klienti</span>
+        </div>
+    </div>
+</article>
+
+@code {
+    // Drop the screenshots into wwwroot under these names and they replace the logo.
+    private const string DesktopShot = "img/projects/pinula/desktop.webp";
+    private const string PhoneShot = "img/projects/pinula/phone.webp";
+
+    private static readonly Project Pinula = ProjectCatalog.Find("Pinula")!;
+
+    private bool Exists(string path) => Env.WebRootFileProvider.GetFileInfo(path).Exists;
+}
