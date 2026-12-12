@@ -1,0 +1,87 @@
+@page "/projects"
+
+<PageTitle>Projekty – David Hykyš</PageTitle>
+
+<section class="tone-base">
+    <div class="container page-head">
+        <h1>Projekty<span class="count" aria-label="celkem @ProjectCatalog.All.Count">[@ProjectCatalog.All.Count]</span></h1>
+        <p class="lead">Hry, mobilní a webové aplikace, které jsem udělal ve volném čase.</p>
+    </div>
+</section>
+
+<section class="section tone-warm">
+    <div class="container">
+        <article class="project flagship">
+            <div class="flagship-visual"><PinulaDevices /></div>
+            <div>
+                @Heading(Flagship)
+                <p class="tagline">@Flagship.Description[0]</p>
+                @Facts(Flagship)
+            </div>
+        </article>
+    </div>
+</section>
+
+<section class="section tone-base">
+    <div class="container project-grid">
+        @foreach (var project in ProjectCatalog.All.Where(p => p != Flagship))
+        {
+            <article class="project">
+                @if (project.PortraitGallery)
+                {
+                    <div class="stage stage-phones">
+                        @foreach (var image in project.Gallery.Take(2))
+                        {
+                            <img src="@image.Src" alt="@image.Alt" loading="lazy" />
+                        }
+                    </div>
+                }
+                else if (project.Platform == "Web")
+                {
+                    <div class="stage stage-browser">
+                        <div class="browser">
+                            <img src="@project.Thumbnail" alt="@project.Name" loading="lazy" />
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="stage">
+                        <img src="@project.Thumbnail" alt="Záběr ze hry @project.Name" loading="lazy" />
+                    </div>
+                }
+
+                @Heading(project)
+                <p class="tagline">@project.Tagline</p>
+                @Facts(project)
+            </article>
+        }
+    </div>
+</section>
+
+@code {
+    private static readonly Project Flagship = ProjectCatalog.Find("Pinula")!;
+
+    private static RenderFragment Heading(Project project) =>
+        @<header class="project-head">
+            <h2><a href="@project.Url">@project.Name</a></h2>
+            @if (project.Status == ProjectStatus.InDevelopment)
+            {
+                <span class="tag tag-active">@project.StatusLabel</span>
+            }
+            else
+            {
+                <span class="tag">v@(project.Version)</span>
+            }
+        </header>;
+
+    private static RenderFragment Facts(Project project) =>
+        @<dl class="facts">
+            <div><dt>platforma</dt><dd>@project.Platform</dd></div>
+            <div><dt>postavené na</dt><dd>@string.Join(", ", project.Tech)</dd></div>
+            @if (project.Started is not null)
+            {
+                <div><dt>vzniklo</dt><dd>@project.Started@(project.Duration is null ? "" : $", za {project.Duration}")</dd></div>
+            }
+        </dl>;
+}

@@ -33,15 +33,17 @@ public static class ProjectCatalog
         {
             Slug = "HykysWeb",
             Name = "Tenhle web",
-            Tagline = "Osobní web a status mého serveru",
+            Tagline = "Druhá verze mého osobního webu se statusem serveru",
             Platform = "Web",
             Status = ProjectStatus.InDevelopment,
             Logo = $"{Img}/hykysweb/logo.webp",
+            Thumbnail = $"{Img}/hykysweb/home.webp",
             Tech = ["C#", "Blazor Server", "ASP.NET Core", ".NET 10"],
+            Started = "12/2026",
             Description =
             [
                 "Web, na kterém ukazuju svoje projekty. Stránka Status přes API kontroluje, jestli běží služby na mém serveru.",
-                "Tahle verze je napsaná od nuly v Blazor Serveru na .NET 10 – bez Bootstrapu a bez JavaScriptového frameworku."
+                "Tohle je druhá verze, napsaná od nuly v Blazor Serveru na .NET 10 – bez Bootstrapu a bez JavaScriptového frameworku."
             ],
             Features =
             [
@@ -99,6 +101,7 @@ public static class ProjectCatalog
             Status = ProjectStatus.Finished,
             Logo = $"{Img}/robos-jwlry/logo.webp",
             Cover = $"{Img}/robos-jwlry/hero.webp",
+            Thumbnail = $"{Img}/robos-jwlry/ingame.webp",
             Tech = ["Unity", "C#", "Aseprite"],
             Started = "4/2025",
             Duration = "3–4 měsíce",
@@ -135,6 +138,7 @@ public static class ProjectCatalog
             Status = ProjectStatus.Finished,
             Logo = $"{Img}/shoot-ship-squadron/logo.webp",
             Cover = $"{Img}/shoot-ship-squadron/hero.webp",
+            Thumbnail = $"{Img}/shoot-ship-squadron/hero.webp",
             Tech = ["Unity", "C#", "Blender", "Aseprite", "Inkscape"],
             Started = "2/2025",
             Duration = "1 měsíc",

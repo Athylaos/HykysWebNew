@@ -1,5 +1,3 @@
-@inject IWebHostEnvironment Env
-
 <article class="pinula">
     <header class="pinula-head">
         <img src="@Pinula.Logo" alt="" width="64" height="64" />
@@ -29,32 +27,8 @@
             </p>
         </div>
 
-        <div class="devices">
-            <div class="desktop">
-                <div class="desktop-bar" aria-hidden="true"><span>pinula.app</span></div>
-                <div class="screen">
-                    @if (Exists(DesktopShot))
-                    {
-                        <img src="@DesktopShot" alt="Pinula v prohlížeči na počítači" loading="lazy" />
-                    }
-                    else
-                    {
-                        <img class="screen-logo" src="@Pinula.Logo" alt="" loading="lazy" />
-                    }
-                </div>
-            </div>
-            <div class="phone">
-                <div class="screen">
-                    @if (Exists(PhoneShot))
-                    {
-                        <img src="@PhoneShot" alt="Pinula na telefonu" loading="lazy" />
-                    }
-                    else
-                    {
-                        <img class="screen-logo" src="@Pinula.Logo" alt="" loading="lazy" />
-                    }
-                </div>
-            </div>
+        <div class="pinula-devices">
+            <PinulaDevices />
         </div>
     </div>
 
@@ -102,11 +76,5 @@
 </article>
 
 @code {
-    // Drop the screenshots into wwwroot under these names and they replace the logo.
-    private const string DesktopShot = "img/projects/pinula/desktop.webp";
-    private const string PhoneShot = "img/projects/pinula/phone.webp";
-
     private static readonly Project Pinula = ProjectCatalog.Find("Pinula")!;
-
-    private bool Exists(string path) => Env.WebRootFileProvider.GetFileInfo(path).Exists;
 }

@@ -32,6 +32,10 @@ public sealed record Project
     public string? Duration { get; init; }
     public string? Version { get; init; }
     public string? Cover { get; init; }
+
+    /// <summary>Image on the project list.</summary>
+    public string? Thumbnail { get; init; }
+
     public string? YouTubeId { get; init; }
 
     /// <summary>Screens are portrait phone screenshots rather than landscape ones.</summary>
