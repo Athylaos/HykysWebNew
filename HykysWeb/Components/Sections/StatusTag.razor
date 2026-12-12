@@ -1,0 +1,12 @@
+@if (Project.Status == ProjectStatus.InDevelopment)
+{
+    <span class="tag tag-active">@Project.StatusLabel</span>
+}
+else
+{
+    <span class="tag">v@(Project.Version)</span>
+}
+
+@code {
+    [Parameter, EditorRequired] public Project Project { get; set; } = null!;
+}

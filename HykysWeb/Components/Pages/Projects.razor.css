@@ -4,7 +4,29 @@ h1, h2 { font-family: var(--font-mono); }
 
 h1 { margin-bottom: 1.5rem; font-size: clamp(2.5rem, 12vw, 6.75rem); letter-spacing: -0.085em; white-space: nowrap; }
 
-.count { margin-left: 0.08em; color: var(--accent); }
+/* Registered as an integer so the number can be animated from 1 to --count */
+@property --shown { syntax: "<integer>"; inherits: false; initial-value: 1; }
+
+.count {
+    --shown: var(--count);
+    --step: 0.28s;
+    --steps: calc(var(--count) - 1);
+    display: inline-block;
+    transform-origin: left center;
+    margin-left: 0.08em;
+    color: var(--accent);
+    counter-reset: shown var(--shown);
+    /* The number changes halfway through each step, so the bumps start half a step later */
+    animation:
+        count-up calc(var(--step) * var(--steps)) 0.25s linear backwards,
+        bump var(--step) calc(0.25s + var(--step) / 2) ease-out var(--steps);
+}
+
+.count::before { content: "[" counter(shown) "]"; }
+
+@keyframes count-up { from { --shown: 1; } }
+
+@keyframes bump { 30% { transform: scale(1.08); } 80% { transform: none; } }
 
 .project { position: relative; min-width: 0; }
 
@@ -39,25 +61,10 @@ h2 a::after {
 
 @keyframes blink { 50% { opacity: 0; } }
 
-.tag {
-    padding: 0.1rem 0.55rem;
-    border-radius: 3px;
-    background: var(--line);
-    font: 500 var(--fs-meta)/1.5 var(--font-mono);
-    color: var(--ink);
-}
-
-.tag-active { background: var(--accent); color: var(--on-accent); }
-
 .tagline { margin: 0.6rem 0 1.25rem; max-width: 52ch; color: var(--ink-2); }
-
-.facts { display: flex; flex-wrap: wrap; gap: 0.9rem 2rem; margin: 0; font: 400 0.875rem/1.5 var(--font-mono); }
-.facts dt { color: var(--muted); }
-.facts dd { margin: 0; }
 
 .flagship { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem 3rem; align-items: center; }
 .flagship h2 { font-size: clamp(2.5rem, 5vw, 3.75rem); line-height: 1; }
-.flagship .facts { display: grid; }
 
 /* Wide and narrow projects swap sides in every row */
 

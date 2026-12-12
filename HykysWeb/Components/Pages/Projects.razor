@@ -4,7 +4,7 @@
 
 <section class="tone-base">
     <div class="container page-head">
-        <h1>Projekty<span class="count" aria-label="celkem @ProjectCatalog.All.Count">[@ProjectCatalog.All.Count]</span></h1>
+        <h1>Projekty<span class="count" style="--count: @ProjectCatalog.All.Count" role="img" aria-label="celkem @ProjectCatalog.All.Count"></span></h1>
         <p class="lead">Hry, mobilní a webové aplikace, které jsem udělal ve volném čase.</p>
     </div>
 </section>
@@ -16,7 +16,7 @@
             <div>
                 @Heading(Flagship)
                 <p class="tagline">@Flagship.Description[0]</p>
-                @Facts(Flagship)
+                <ProjectFacts Project="Flagship" />
             </div>
         </article>
     </div>
@@ -53,7 +53,7 @@
 
                 @Heading(project)
                 <p class="tagline">@project.Tagline</p>
-                @Facts(project)
+                <ProjectFacts Project="project" />
             </article>
         }
     </div>
@@ -65,23 +65,6 @@
     private static RenderFragment Heading(Project project) =>
         @<header class="project-head">
             <h2><a href="@project.Url">@project.Name</a></h2>
-            @if (project.Status == ProjectStatus.InDevelopment)
-            {
-                <span class="tag tag-active">@project.StatusLabel</span>
-            }
-            else
-            {
-                <span class="tag">v@(project.Version)</span>
-            }
+            <StatusTag Project="project" />
         </header>;
-
-    private static RenderFragment Facts(Project project) =>
-        @<dl class="facts">
-            <div><dt>platforma</dt><dd>@project.Platform</dd></div>
-            <div><dt>postavené na</dt><dd>@string.Join(", ", project.Tech)</dd></div>
-            @if (project.Started is not null)
-            {
-                <div><dt>vzniklo</dt><dd>@project.Started@(project.Duration is null ? "" : $", za {project.Duration}")</dd></div>
-            }
-        </dl>;
 }

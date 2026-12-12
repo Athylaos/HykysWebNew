@@ -1,0 +1,12 @@
+<dl class="facts">
+    <div><dt>platforma</dt><dd>@Project.Platform</dd></div>
+    <div><dt>postavené na</dt><dd>@string.Join(", ", Project.Tech)</dd></div>
+    @if (Project.Started is not null)
+    {
+        <div><dt>vzniklo</dt><dd>@Project.Started@(Project.Duration is null ? "" : $", za {Project.Duration}")</dd></div>
+    }
+</dl>
+
+@code {
+    [Parameter, EditorRequired] public Project Project { get; set; } = null!;
+}
