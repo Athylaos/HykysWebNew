@@ -72,6 +72,12 @@ public sealed record Project
 
     public string StatusLabel => Status == ProjectStatus.InDevelopment ? "ve vývoji" : "dokončeno";
 
+    /// <summary>How a visitor can try the project: in the browser, or after a download.</summary>
+    public string? AccessLabel =>
+        Platform == "Web" || WebGame is not null ? "Online"
+        : Links.Any(link => link.Kind == LinkKind.Download) ? "Stáhnout"
+        : null;
+
     public string? Started => StartedOn is { } date ? $"{date.Month}/{date.Year}" : null;
 
     public string? DevelopmentTime =>

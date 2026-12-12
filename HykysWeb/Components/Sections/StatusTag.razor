@@ -1,11 +1,17 @@
-@if (Project.Status == ProjectStatus.InDevelopment)
-{
-    <span class="tag tag-active">@Project.StatusLabel</span>
-}
-else
-{
-    <span class="tag">v@(Project.Version)</span>
-}
+<span class="tags">
+    @if (Project.Status == ProjectStatus.InDevelopment)
+    {
+        <span class="tag tag-active">@Project.StatusLabel</span>
+    }
+    else
+    {
+        <span class="tag">v@(Project.Version)</span>
+    }
+    @if (Project.AccessLabel is not null)
+    {
+        <span class="tag tag-access">@Project.AccessLabel</span>
+    }
+</span>
 
 @code {
     [Parameter, EditorRequired] public Project Project { get; set; } = null!;
