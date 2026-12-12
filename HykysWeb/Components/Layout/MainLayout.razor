@@ -1,3 +1,17 @@
 @inherits LayoutComponentBase
 
-@Body
+<div class="shell">
+    <Navbar />
+
+    <main id="main" class="shell-main">
+        @Body
+    </main>
+
+    <Footer />
+</div>
+
+<div id="blazor-error-ui" data-nosnippet>
+    Nastala neočekávaná chyba.
+    <a href="." class="reload">Načíst znovu</a>
+    <span class="dismiss" aria-label="Zavřít">✕</span>
+</div>

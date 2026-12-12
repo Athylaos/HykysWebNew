@@ -1,5 +1,15 @@
-﻿@page "/not-found"
+@page "/not-found"
 @layout MainLayout
 
-<h3>Not Found</h3>
-<p>Sorry, the content you are looking for does not exist.</p>
+<PageTitle>404 – stránka nenalezena</PageTitle>
+
+<section class="error-page container">
+    <p class="meta">HTTP 404</p>
+    <h1>Tahle stránka tu není.</h1>
+    <p class="lead">Adresa je špatně, nebo se stránka přesunula. Zkus jednu z těchhle:</p>
+    <ul class="error-links">
+        <li><a class="link-arrow" href="">O mně</a></li>
+        <li><a class="link-arrow" href="projects">Projekty</a></li>
+        <li><a class="link-arrow" href="status">Status serverů</a></li>
+    </ul>
+</section>

@@ -1,60 +1,212 @@
-html, body {
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+/* Fonts: Geist + Geist Mono, self-hosted (OFL, see fonts/OFL.txt) */
+
+@font-face {
+    font-family: "Geist";
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("fonts/geist-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-a, .btn-link {
-    color: #006bb7;
+@font-face {
+    font-family: "Geist";
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("fonts/geist-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
-.btn-primary {
-    color: #fff;
-    background-color: #1b6ec2;
-    border-color: #1861ac;
+@font-face {
+    font-family: "Geist Mono";
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("fonts/geist-mono-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+@font-face {
+    font-family: "Geist Mono";
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("fonts/geist-mono-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
-.content {
-    padding-top: 1.1rem;
+/* Tokens */
+
+:root {
+    --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    --fs-meta: 0.8125rem;
+    --fs-body: 1.0625rem;
+    --fs-lead: 1.25rem;
+    --fs-h3: 1.375rem;
+    --fs-h2: clamp(2rem, 4.5vw, 3.25rem);
+    --fs-h1: clamp(3.25rem, 9vw, 6.5rem);
+
+    --radius: 4px;
+    --container: 1160px;
+    --gutter: clamp(20px, 4vw, 40px);
+    --header-h: 64px;
+    --section-pad: clamp(4.5rem, 11vw, 8rem);
+
+    --ok: #3F6E4C;
+    --bad: #9A4535;
 }
 
-h1:focus {
-    outline: none;
+/* Tones: section color schemes. Components read only these variables,
+   so they work in any section. Text colors keep WCAG AA on their --bg. */
+
+:root,
+.tone-base {
+    --bg: #E9E6E7;
+    --ink: #2B2725;
+    --ink-2: #5E5653;
+    --muted: #63666F;
+    --line: #D2CCCB;
+    --line-strong: #AB978C;
+    --accent: #4F6382;
+    --accent-hover: #3D4E68;
+    --on-accent: #F4F2F3;
 }
 
-.valid.modified:not([type=checkbox]) {
-    outline: 1px solid #26b050;
+.tone-warm {
+    --bg: #DDD5D2;
+    --ink: #2B2725;
+    --ink-2: #554D4A;
+    --muted: #5A5D66;
+    --line: #C7BCB8;
+    --line-strong: #AB978C;
+    --accent: #475A77;
+    --accent-hover: #34445C;
+    --on-accent: #F4F2F3;
 }
 
-.invalid {
-    outline: 1px solid #e50000;
+.tone-dark {
+    --bg: #2F3642;
+    --ink: #E9E6E7;
+    --ink-2: #C9C5C6;
+    --muted: #A3A9B5;
+    --line: rgba(233, 230, 231, 0.14);
+    --line-strong: rgba(233, 230, 231, 0.32);
+    --accent: #A9B9D2;
+    --accent-hover: #C9D4E4;
+    --on-accent: #2F3642;
 }
 
-.validation-message {
-    color: #e50000;
+.tone-base, .tone-warm, .tone-dark {
+    background: var(--bg);
+    color: var(--ink);
 }
+
+/* Base */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: var(--header-h);
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: var(--fs-body);
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3 {
+    margin: 0 0 0.5em;
+    color: var(--ink);
+    font-weight: 600;
+    text-wrap: balance;
+}
+
+h1 { font-size: var(--fs-h1); line-height: 0.95; letter-spacing: -0.045em; font-weight: 650; }
+h2 { font-size: var(--fs-h2); line-height: 1.05; letter-spacing: -0.035em; }
+h3 { font-size: var(--fs-h3); line-height: 1.25; letter-spacing: -0.015em; }
+
+h1:focus { outline: none; }
+
+p { margin: 0 0 1em; text-wrap: pretty; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 0.2em; }
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+img { max-width: 100%; display: block; }
+
+code, kbd, pre { font-family: var(--font-mono); font-size: 0.9em; }
+
+::selection { background: var(--ink); color: var(--bg); }
+
+/* Primitives */
+
+.container {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+.section { padding-block: var(--section-pad); }
+
+.mono { font-family: var(--font-mono); }
+
+.meta {
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    color: var(--muted);
+}
+
+.lead {
+    font-size: var(--fs-lead);
+    line-height: 1.5;
+    color: var(--ink-2);
+    max-width: 38ch;
+}
+
+.link-arrow::after { content: " →"; }
+
+/* Error pages */
+
+.error-page { padding-block: clamp(4.5rem, 12vw, 8rem); }
+
+.error-page h1 { margin-top: 0.75rem; }
+
+.error-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Blazor framework UI */
 
 .blazor-error-boundary {
-    background: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTYiIGhlaWdodD0iNDkiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIG92ZXJmbG93PSJoaWRkZW4iPjxkZWZzPjxjbGlwUGF0aCBpZD0iY2xpcDAiPjxyZWN0IHg9IjIzNSIgeT0iNTEiIHdpZHRoPSI1NiIgaGVpZ2h0PSI0OSIvPjwvY2xpcFBhdGg+PC9kZWZzPjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMCkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0yMzUgLTUxKSI+PHBhdGggZD0iTTI2My41MDYgNTFDMjY0LjcxNyA1MSAyNjUuODEzIDUxLjQ4MzcgMjY2LjYwNiA1Mi4yNjU4TDI2Ny4wNTIgNTIuNzk4NyAyNjcuNTM5IDUzLjYyODMgMjkwLjE4NSA5Mi4xODMxIDI5MC41NDUgOTIuNzk1IDI5MC42NTYgOTIuOTk2QzI5MC44NzcgOTMuNTEzIDI5MSA5NC4wODE1IDI5MSA5NC42NzgyIDI5MSA5Ny4wNjUxIDI4OS4wMzggOTkgMjg2LjYxNyA5OUwyNDAuMzgzIDk5QzIzNy45NjMgOTkgMjM2IDk3LjA2NTEgMjM2IDk0LjY3ODIgMjM2IDk0LjM3OTkgMjM2LjAzMSA5NC4wODg2IDIzNi4wODkgOTMuODA3MkwyMzYuMzM4IDkzLjAxNjIgMjM2Ljg1OCA5Mi4xMzE0IDI1OS40NzMgNTMuNjI5NCAyNTkuOTYxIDUyLjc5ODUgMjYwLjQwNyA1Mi4yNjU4QzI2MS4yIDUxLjQ4MzcgMjYyLjI5NiA1MSAyNjMuNTA2IDUxWk0yNjMuNTg2IDY2LjAxODNDMjYwLjczNyA2Ni4wMTgzIDI1OS4zMTMgNjcuMTI0NSAyNTkuMzEzIDY5LjMzNyAyNTkuMzEzIDY5LjYxMDIgMjU5LjMzMiA2OS44NjA4IDI1OS4zNzEgNzAuMDg4N0wyNjEuNzk1IDg0LjAxNjEgMjY1LjM4IDg0LjAxNjEgMjY3LjgyMSA2OS43NDc1QzI2Ny44NiA2OS43MzA5IDI2Ny44NzkgNjkuNTg3NyAyNjcuODc5IDY5LjMxNzkgMjY3Ljg3OSA2Ny4xMTgyIDI2Ni40NDggNjYuMDE4MyAyNjMuNTg2IDY2LjAxODNaTTI2My41NzYgODYuMDU0N0MyNjEuMDQ5IDg2LjA1NDcgMjU5Ljc4NiA4Ny4zMDA1IDI1OS43ODYgODkuNzkyMSAyNTkuNzg2IDkyLjI4MzcgMjYxLjA0OSA5My41Mjk1IDI2My41NzYgOTMuNTI5NSAyNjYuMTE2IDkzLjUyOTUgMjY3LjM4NyA5Mi4yODM3IDI2Ny4zODcgODkuNzkyMSAyNjcuMzg3IDg3LjMwMDUgMjY2LjExNiA4Ni4wNTQ3IDI2My41NzYgODYuMDU0N1oiIGZpbGw9IiNGRkU1MDAiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPjwvZz48L3N2Zz4=) no-repeat 1rem/1.8rem, #b32121;
-    padding: 1rem 1rem 1rem 3.7rem;
-    color: white;
+    padding: 1rem 1.25rem;
+    border-left: 3px solid var(--bad);
+    color: var(--ink);
 }
 
-    .blazor-error-boundary::after {
-        content: "An error has occurred."
-    }
+.blazor-error-boundary::after { content: "Tuhle část stránky se nepodařilo načíst."; }
 
-.darker-border-checkbox.form-check-input {
-    border-color: #929292;
-}
+.valid.modified:not([type=checkbox]) { outline: 1px solid var(--ok); }
+.invalid { outline: 1px solid var(--bad); }
+.validation-message { color: var(--bad); }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-    color: var(--bs-secondary-color);
-    text-align: end;
-}
-
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-    text-align: start;
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
 }

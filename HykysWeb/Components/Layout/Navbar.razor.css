@@ -1,0 +1,99 @@
+.nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--line);
+}
+
+.nav-inner {
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.wordmark {
+    color: var(--ink);
+    font-size: 1.0625rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+}
+
+    .wordmark:hover { color: var(--ink); text-decoration: none; }
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+    .nav-links ::deep .nav-link {
+        color: var(--ink-2);
+        font-size: 0.9375rem;
+        padding-block: 0.25rem;
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+        transition: color .15s ease-out, border-color .15s ease-out;
+    }
+
+        .nav-links ::deep .nav-link:hover { color: var(--ink); }
+
+        /* active = weight + underline, not colour alone */
+        .nav-links ::deep .nav-link.active {
+            color: var(--ink);
+            font-weight: 550;
+            border-bottom-color: var(--accent);
+        }
+
+.nav-toggle { display: none; }
+
+@media (max-width: 720px) {
+    /* not sticky on phones: gives the screen back to the content */
+    .nav { position: relative; }
+
+    .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 0.25rem;
+        border: 0;
+        background: none;
+        color: var(--ink);
+        font-size: var(--fs-meta);
+        cursor: pointer;
+    }
+
+        .nav-toggle::after { content: " +"; }
+        .nav-toggle[aria-expanded="true"]::after { content: " ×"; }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: var(--header-h);
+        left: 0;
+        right: 0;
+        z-index: 100;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0 var(--gutter) 1rem;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+    }
+
+    .nav[data-open] .nav-links { display: flex; }
+
+        .nav-links ::deep .nav-link {
+            padding-block: 0.9rem;
+            font-size: 1.125rem;
+            border-bottom: 1px solid var(--line);
+        }
+
+            .nav-links ::deep .nav-link.active {
+                border-bottom-color: var(--line);
+                box-shadow: inset 3px 0 0 var(--accent);
+                padding-left: 0.75rem;
+            }
+}
