@@ -1,0 +1,81 @@
+@page "/projects/{Slug}/play"
+@inject NavigationManager Navigation
+
+@if (project is { WebGame: { } game })
+{
+    <PageTitle>Hrát @project.Name – David Hykyš</PageTitle>
+
+    <section class="tone-dark play">
+        <div class="container">
+            <a class="link-back meta" href="@project.Url">@project.Name</a>
+
+            <div class="game" data-game data-state="idle" data-name="@project.Name" data-build="@game.BuildUrl">
+                <h1 class="visually-hidden">Hrát @project.Name</h1>
+
+                <div class="screen" data-game-screen>
+                    <img src="@project.Cover" alt="" />
+
+                    <div class="panel panel-start">
+                        <button class="start" type="button" data-game-start>
+                            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5 L13 8 L4 13.5 Z" /></svg>
+                            Spustit hru
+                        </button>
+                        <p>Stáhne se asi @game.DownloadSize.</p>
+                    </div>
+
+                    <div class="panel panel-loading" role="status">
+                        <p>Načítám hru</p>
+                        <progress max="1" value="0" aria-label="Průběh načítání" data-game-progress></progress>
+                    </div>
+
+                    <div class="panel panel-error" role="alert">
+                        <p>Hru se nepodařilo načíst. Zkus to znovu, nebo si stáhni verzi pro Windows.</p>
+                        <button class="start" type="button" data-game-start>Zkusit znovu</button>
+                    </div>
+
+                    <div class="panel panel-touch">
+                        <p>Hra se ovládá klávesnicí, takže si ji zahraješ jen na počítači.</p>
+                        <a class="start" href="@(project.Url)#media-title">Podívat se na video</a>
+                    </div>
+                </div>
+
+                <div class="below">
+                    <dl class="controls" aria-label="Ovládání">
+                        @foreach (var control in game.Controls)
+                        {
+                            <div>
+                                <dt>
+                                    @foreach (var key in control.Keys)
+                                    {
+                                        <kbd>@key</kbd>
+                                    }
+                                </dt>
+                                <dd>@control.Action</dd>
+                            </div>
+                        }
+                    </dl>
+
+                    <div class="tools">
+                        <button type="button" data-game-restart>Spustit znovu</button>
+                        <button type="button" data-game-fullscreen>Celá obrazovka</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+}
+
+@code {
+    [Parameter] public string Slug { get; set; } = "";
+
+    private Project? project;
+
+    protected override void OnParametersSet()
+    {
+        project = ProjectCatalog.Find(Slug);
+        if (project?.WebGame is null)
+        {
+            Navigation.NotFound();
+        }
+    }
+}

@@ -1,7 +1,5 @@
 using HykysWeb.Components;
 using HykysWeb.Services;
-using Microsoft.AspNetCore.StaticFiles;
-using Microsoft.Extensions.FileProviders;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -26,22 +24,7 @@ if (!app.Environment.IsDevelopment())
 app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
 app.UseHttpsRedirection();
 
-// Large downloads (installers, builds) live outside the repo and outside wwwroot,
-// so a publish never overwrites them. Served from Files:Path at /files.
-var filesPath = app.Configuration["Files:Path"];
-if (!string.IsNullOrWhiteSpace(filesPath) && Directory.Exists(filesPath))
-{
-    var contentTypes = new FileExtensionContentTypeProvider();
-    contentTypes.Mappings[".apk"] = "application/vnd.android.package-archive";
-
-    app.UseStaticFiles(new StaticFileOptions
-    {
-        FileProvider = new PhysicalFileProvider(Path.GetFullPath(filesPath)),
-        RequestPath = "/files",
-        ContentTypeProvider = contentTypes
-    });
-}
-
+app.UseDownloadFiles();
 app.UseAntiforgery();
 
 app.MapStaticAssets();

@@ -1,0 +1,58 @@
+.play { padding-block: 2rem clamp(3rem, 7vw, 5rem); }
+
+/* The whole screen and the controls fit into the window */
+.game { width: min(100%, (100dvh - var(--header-h) - 13.5rem) * 16 / 9); min-width: min(100%, 36rem); margin: 1.5rem auto 0; }
+
+.screen { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: var(--radius); background: #000; }
+.screen > img { width: 100%; height: 100%; object-fit: cover; }
+
+/* The canvas is created by game.js, so it has no scope attribute */
+.screen ::deep canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; outline: none; }
+
+.screen:fullscreen { display: grid; place-items: center; border-radius: 0; aspect-ratio: auto; }
+.screen:fullscreen ::deep canvas { position: static; width: min(100vw, 100vh * 16 / 9); height: min(100vh, 100vw * 9 / 16); }
+
+.panel { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 1.5rem; background: rgba(20, 24, 31, 0.62); text-align: center; }
+.panel p { margin: 0; max-width: 34ch; color: #F4F2F3; }
+
+.game[data-state="idle"] .panel-start,
+.game[data-state="loading"] .panel-loading,
+.game[data-state="error"] .panel-error { display: flex; }
+
+.game[data-state="running"] .screen > img { display: none; }
+.game:not([data-state="running"]) ::deep canvas { visibility: hidden; }
+
+.start { display: inline-flex; align-items: center; gap: 0.75rem; padding: 0.95rem 1.5rem; border: 0; border-radius: var(--radius); background: var(--accent); color: var(--on-accent); font: 600 1.125rem/1.25 var(--font-mono); letter-spacing: -0.03em; cursor: pointer; transition: background-color .15s ease-out; }
+.start:hover { background: var(--accent-hover); color: var(--on-accent); text-decoration: none; }
+.start svg { width: 1.1rem; height: 1.1rem; fill: currentColor; }
+
+progress { width: min(20rem, 70%); height: 6px; border: 0; border-radius: 3px; overflow: hidden; appearance: none; background: rgba(233, 230, 231, 0.25); }
+progress::-webkit-progress-bar { background: transparent; }
+progress::-webkit-progress-value { background: var(--accent); transition: width .2s linear; }
+progress::-moz-progress-bar { background: var(--accent); }
+
+.below { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; margin-top: 1.25rem; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; margin: 0; }
+.controls > div { display: flex; align-items: center; gap: 0.6rem; }
+.controls dt { display: flex; gap: 0.25rem; }
+.controls dd { margin: 0; font-size: 0.9375rem; color: var(--ink-2); }
+
+kbd { min-width: 1.9rem; padding: 0.2rem 0.5rem; border: 1px solid var(--line-strong); border-bottom-width: 3px; border-radius: var(--radius); font-size: 0.8125rem; line-height: 1.4; text-align: center; color: var(--ink); }
+
+.tools { display: flex; gap: 1.5rem; }
+.tools button { padding: 0.3rem 0; border: 0; background: none; color: var(--accent); font: 500 0.9375rem/1.4 var(--font-mono); cursor: pointer; }
+.tools button:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 0.2em; }
+.game:not([data-state="running"]) .tools { visibility: hidden; }
+
+.panel-touch { background: rgba(20, 24, 31, 0.8); }
+
+/* Phones and tablets have no keyboard to play with */
+@media (hover: none) and (pointer: coarse) {
+    .game { min-width: 0; width: 100%; }
+    .screen { aspect-ratio: auto; min-height: 22rem; }
+    .screen > img { position: absolute; inset: 0; }
+    .game .panel-start { display: none !important; }
+    .panel-touch { display: flex; }
+    .below { display: none; }
+}

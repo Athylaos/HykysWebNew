@@ -9,10 +9,10 @@ a:focus-visible { outline-offset: -4px; }
 .main { background: var(--accent); color: var(--on-accent); }
 .main:hover { background: var(--accent-hover); color: var(--on-accent); }
 .main:focus-visible { outline-color: var(--on-accent); }
-.main path { fill: currentColor; }
+.play { fill: currentColor; }
 
-.source { color: var(--ink); }
-.source:hover { background: #DDD5D2; color: var(--ink); }
+.secondary { color: var(--ink); }
+.secondary:hover { background: #DDD5D2; color: var(--ink); }
 
 svg { width: 1rem; height: 1rem; }
 path { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }

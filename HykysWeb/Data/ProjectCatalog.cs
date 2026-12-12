@@ -334,7 +334,18 @@ public static class ProjectCatalog
                     new("Inno Setup", "instalátor pro Windows")
                 ])
             ],
-            Links = [new("Stáhnout pro Windows", "files/SSS_Installer.exe", LinkKind.Download)],
+            WebGame = new("files/games/shoot-ship-squadron/v20", "26 MB",
+            [
+                new(["W", "S"], "nahoru a dolů"),
+                new(["A", "D"], "náklon do stran"),
+                new(["Shift"], "zrychlení"),
+                new(["Mezerník"], "střelba")
+            ]),
+            Links =
+            [
+                new("Hrát online", "projects/ShootShipSquadron/play", LinkKind.Play),
+                new("Stáhnout pro Windows", "files/SSS_Installer.exe", LinkKind.Download)
+            ],
             Gallery =
             [
                 new($"{Img}/shoot-ship-squadron/ingame.webp", "Souboj mezi asteroidy"),

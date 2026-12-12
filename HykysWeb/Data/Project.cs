@@ -9,9 +9,9 @@ public enum ProjectStatus
 public enum LinkKind
 {
     Live,
+    Play,
     Download,
-    Source,
-    External
+    Source
 }
 
 public sealed record ProjectLink(string Label, string Url, LinkKind Kind);
@@ -20,6 +20,11 @@ public sealed record ProjectImage(string Src, string Alt);
 
 /// <summary>One step of the "how it works" diagram.</summary>
 public sealed record ProjectPart(string Name, string Text, string Tech);
+
+/// <param name="BuildUrl">Path of the Unity web build without the file extension.</param>
+public sealed record WebGame(string BuildUrl, string DownloadSize, IReadOnlyList<GameControl> Controls);
+
+public sealed record GameControl(IReadOnlyList<string> Keys, string Action);
 
 public sealed record Project
 {
@@ -50,6 +55,9 @@ public sealed record Project
     public string? Thumbnail { get; init; }
 
     public string? YouTubeId { get; init; }
+
+    /// <summary>Set for games that can be played in the browser.</summary>
+    public WebGame? WebGame { get; init; }
 
     /// <summary>Screens are portrait phone screenshots rather than landscape ones.</summary>
     public bool PortraitGallery { get; init; }

@@ -176,6 +176,8 @@ code, kbd, pre { font-family: var(--font-mono); font-size: 0.9em; }
     max-width: 38ch;
 }
 
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 .link-arrow::after { content: " →"; }
 .link-back::before { content: "← "; }
 
