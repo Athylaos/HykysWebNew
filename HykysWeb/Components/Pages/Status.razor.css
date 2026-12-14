@@ -1,0 +1,26 @@
+h1, h2 { font-family: var(--font-mono); }
+
+.page-head { padding-block: clamp(3rem, 7vw, 5.5rem) clamp(3rem, 6vw, 4.5rem); }
+
+h1 { margin-bottom: 1.5rem; font-size: clamp(2.5rem, 12vw, 6.75rem); letter-spacing: -0.085em; white-space: nowrap; }
+h1 span { margin-left: 0.08em; color: var(--accent); }
+
+h2 { margin-bottom: 2.5rem; letter-spacing: -0.06em; }
+
+.plan { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 3rem; padding: 0; list-style: none; }
+
+.plan li { position: relative; padding: 2.25rem 2rem 0 0; }
+.plan li::before { content: ""; position: absolute; top: 8px; left: 0; width: 100%; border-top: 3px dashed var(--line-strong); }
+.plan li:last-child::before { display: none; }
+.plan li::after { content: ""; position: absolute; top: 0; left: 0; width: 19px; height: 19px; border: 3px solid var(--accent); border-radius: 50%; background: var(--bg); }
+.plan .now::after { background: var(--accent); }
+
+.plan span { display: block; font: 400 0.875rem/1.5 var(--font-mono); color: var(--muted); }
+.plan strong { display: block; margin: 0.15rem 0 0.5rem; font: 600 clamp(1.25rem, 2.2vw, 1.625rem)/1.25 var(--font-mono); letter-spacing: -0.05em; }
+.plan p { margin: 0; max-width: 30ch; color: var(--ink-2); }
+
+@media (max-width: 720px) {
+    .plan { grid-template-columns: minmax(0, 1fr); }
+    .plan li { padding: 0 0 2rem 2.25rem; }
+    .plan li::before { left: 8px; width: 0; height: 100%; border-top: 0; border-left: 3px dashed var(--line-strong); }
+}

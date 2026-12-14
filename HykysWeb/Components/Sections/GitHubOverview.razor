@@ -1,0 +1,81 @@
+@attribute [StreamRendering]
+@inject GitHubService GitHub
+
+<section class="section tone-dark" aria-labelledby="github-title">
+    <div class="container">
+        <h2 id="github-title">GitHub</h2>
+
+        @if (loading || days is not null)
+        {
+            var total = days?.Sum(d => d.Count) ?? 0;
+
+            <p class="total"><strong>@(days is null ? "…" : total)</strong> příspěvků za poslední rok, hlavně commity</p>
+
+            <div class="calendar" role="img" aria-label="Kalendář příspěvků za poslední rok">
+                @foreach (var week in Weeks(days ?? EmptyYear()))
+                {
+                    <div class="week" data-month="@MonthLabel(week)">
+                        @foreach (var day in week)
+                        {
+                            <i class="l@(day.Level)" style="grid-row: @(WeekDay(day.Date) + 1)" title="@(days is null ? null : $"{day.Date:d. M.} – {CzechTime.Plural(day.Count, "příspěvek", "příspěvky", "příspěvků")}")"></i>
+                        }
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="total">Přehled se teď nepodařilo načíst.</p>
+        }
+
+        @if (repositories is { Count: > 0 })
+        {
+            <h3>Naposledy upravené</h3>
+            <ul class="repositories">
+                @foreach (var repository in repositories)
+                {
+                    <li>
+                        <a href="@repository.Url" target="_blank" rel="noopener">@repository.Name</a>
+                        <span>@repository.Language</span>
+                        <span>@CzechTime.Ago(DateOnly.FromDateTime(repository.PushedAt.LocalDateTime), Today)</span>
+                    </li>
+                }
+            </ul>
+        }
+
+        <a class="link-arrow" href="https://github.com/@GitHubService.User" target="_blank" rel="noopener">Celý profil na GitHubu</a>
+    </div>
+</section>
+
+@code {
+    private static readonly string[] Months = ["led", "úno", "bře", "dub", "kvě", "čvn", "čvc", "srp", "zář", "říj", "lis", "pro"];
+
+    private static DateOnly Today => DateOnly.FromDateTime(DateTime.Today);
+
+    private IReadOnlyList<ContributionDay>? days;
+    private IReadOnlyList<RecentRepository>? repositories;
+    private bool loading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var contributions = GitHub.GetContributionsAsync();
+        var recent = GitHub.GetRecentRepositoriesAsync();
+
+        days = await contributions;
+        repositories = await recent;
+        loading = false;
+    }
+
+    private static IEnumerable<ContributionDay[]> Weeks(IEnumerable<ContributionDay> year) =>
+        year.OrderBy(d => d.Date)
+            .GroupBy(d => d.Date.DayNumber - WeekDay(d.Date))
+            .Select(week => week.ToArray());
+
+    private static int WeekDay(DateOnly date) => ((int)date.DayOfWeek + 6) % 7;
+
+    private static string? MonthLabel(ContributionDay[] week) =>
+        week.FirstOrDefault(d => d.Date.Day == 1) is { } first ? Months[first.Date.Month - 1] : null;
+
+    private static IEnumerable<ContributionDay> EmptyYear() =>
+        Enumerable.Range(0, 365).Select(i => new ContributionDay(Today.AddDays(-i), 0, 0));
+}

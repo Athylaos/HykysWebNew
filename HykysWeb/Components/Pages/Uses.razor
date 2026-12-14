@@ -1,0 +1,94 @@
+@page "/uses"
+
+<PageTitle>Výbava – David Hykyš</PageTitle>
+
+<section class="tone-base">
+    <div class="container page-head">
+        <h1>Výbava</h1>
+        <p class="lead">Na čem píšu, v čem tvořím a kolik toho za rok vznikne.</p>
+    </div>
+</section>
+
+<section class="section tone-warm" aria-labelledby="computer-title">
+    <div class="container">
+        <h2 id="computer-title">Počítač a notebook</h2>
+        <div class="desk">
+            @Screen("wide", "3440 × 1440", Computer)
+            @Screen("tall", "1440 × 2560", Software)
+
+            <div class="remote">
+                <span>vzdálená plocha</span>
+                <div class="line" aria-hidden="true"></div>
+            </div>
+
+            @Screen("laptop", "14″, i3-1215U, 16 GB", Laptop)
+        </div>
+    </div>
+</section>
+
+<GitHubOverview />
+
+<section class="section tone-base programs" aria-labelledby="programs-title">
+    <div class="container">
+        <h2 id="programs-title">Programy</h2>
+        <TechTree Groups="Programs" />
+    </div>
+</section>
+
+@code {
+    private static readonly (string Name, string Value)[] Computer =
+    [
+        ("procesor", "Intel Core i5-13600KF"),
+        ("grafika", "NVIDIA GeForce RTX 4070"),
+        ("paměť", "32 GB")
+    ];
+
+    private static readonly (string Name, string Value)[] Software =
+    [
+        ("systém", "Fedora Linux"),
+        ("prostředí", "GNOME"),
+        ("editor", "Rider"),
+        ("terminál", "Ptyxis")
+    ];
+
+    private static readonly (string Name, string Value)[] Laptop =
+    [
+        ("model", "Acer Spin 3"),
+        ("systém", "Fedora Linux"),
+        ("poznámky", "Obsidian")
+    ];
+
+    private static RenderFragment Screen(string kind, string caption, (string Name, string Value)[] specs) =>
+        @<figure class="device @kind">
+            <dl class="panel tone-dark">
+                @foreach (var (name, value) in specs)
+                {
+                    <div><dt>@name</dt><dd>@value</dd></div>
+                }
+            </dl>
+            <figcaption>@caption</figcaption>
+        </figure>;
+
+    private static readonly TechGroup[] Programs =
+    [
+        new("Programování",
+        [
+            new("JetBrains Rider", "na všechno v C#"),
+            new("Git a GitHub", "historie a záloha kódu"),
+            new("Ptyxis", "terminál")
+        ]),
+        new("Hry a grafika",
+        [
+            new("Unity", "herní engine"),
+            new("Blender", "3D modely"),
+            new("Aseprite", "pixel art"),
+            new("Inkscape", "vektorová grafika")
+        ]),
+        new("Ostatní",
+        [
+            new("DaVinci Resolve", "střih videa"),
+            new("Sunshine a Moonlight", "vzdálená plocha z notebooku"),
+            new("Nextcloud", "soubory na vlastním serveru")
+        ])
+    ];
+}

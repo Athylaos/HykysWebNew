@@ -93,7 +93,7 @@ public static class ProjectCatalog
         {
             Slug = "HykysWeb",
             Name = "Tenhle web",
-            Tagline = "Druhá verze mého osobního webu se statusem serveru",
+            Tagline = "Druhá verze mého osobního webu",
             Platform = "Web",
             Status = ProjectStatus.InDevelopment,
             Logo = $"{Img}/hykysweb/logo.webp",
@@ -103,19 +103,19 @@ public static class ProjectCatalog
             StartedOn = new(2026, 12, 11),
             Description =
             [
-                "Web, na kterém ukazuju svoje projekty. Stránka Status přes API kontroluje, jestli běží služby na mém serveru.",
+                "Web, na kterém ukazuju svoje projekty. Shoot Ship Squadron si na něm jde rovnou zahrát v prohlížeči.",
                 "Tohle je druhá verze, napsaná od nuly v Blazor Serveru na .NET 10 – bez Bootstrapu a bez JavaScriptového frameworku."
             ],
             Parts =
             [
                 new("Katalog", "Všechny projekty jsou popsané na jednom místě. Seznam i detaily se z něj skládají samy.", "C#"),
                 new("Server", "Z katalogu poskládá hotovou stránku.", "Blazor Server, .NET 10"),
-                new("Prohlížeč", "Dostane hotovou stránku a jen kousek JavaScriptu na mobilní menu.", "HTML, CSS")
+                new("Prohlížeč", "Dostane hotovou stránku a jen kousek JavaScriptu na mobilní menu a hry.", "HTML, CSS")
             ],
             Features =
             [
                 "Projekty generované z jednoho katalogu",
-                "Stav služeb na domácím serveru",
+                "Hry spustitelné přímo na webu",
                 "Vlastní design systém v čistém CSS"
             ],
             Stack =
@@ -129,12 +129,12 @@ public static class ProjectCatalog
                 [
                     new("HTML a CSS", "vlastní vzhled bez Bootstrapu"),
                     new("Geist a Geist Mono", "písmo uložené přímo na webu"),
-                    new("JavaScript", "jen pro menu na mobilu")
+                    new("JavaScript", "jen pro menu na mobilu a hry")
                 ]),
                 new("Data",
                 [
                     new("Katalog v C#", "popis všech projektů na jednom místě"),
-                    new("GitHub API", "aktuální počet commitů")
+                    new("GitHub API", "commity a kalendář příspěvků")
                 ]),
                 new("Vývoj",
                 [
