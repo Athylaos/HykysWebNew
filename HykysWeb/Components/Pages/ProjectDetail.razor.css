@@ -1,8 +1,6 @@
 h1, h2, h3 { font-family: var(--font-mono); }
 h2 { margin-bottom: 2.5rem; letter-spacing: -0.06em; }
 
-/* Head */
-
 .head { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 0 var(--gutter); align-items: start; padding-block: 2rem clamp(2.5rem, 5vw, 3.5rem); }
 .head .link-back { grid-column: 1 / -1; justify-self: start; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
 
@@ -20,7 +18,6 @@ h1 { margin: 0 0 1.25rem; font-size: clamp(2.5rem, 7.5vw, 5.5rem); letter-spacin
 
 .stage { overflow: hidden; border-radius: var(--radius); background: #DDD5D2; }
 
-/* The device frames draw their gap in the background color */
 .stage-devices { --bg: #DDD5D2; padding: clamp(1.25rem, 5vw, 3.5rem) max(1.25rem, 14%); }
 
 .stage-phones { display: grid; grid-template-columns: repeat(4, minmax(0, 13rem)); justify-content: center; gap: clamp(0.75rem, 2.5vw, 2rem); padding: clamp(1.25rem, 5vw, 3.5rem); }
@@ -29,8 +26,6 @@ h1 { margin: 0 0 1.25rem; font-size: clamp(2.5rem, 7.5vw, 5.5rem); letter-spacin
 .stage-browser { padding: clamp(1.25rem, 5vw, 3.5rem) clamp(1.25rem, 8vw, 6rem) 0; }
 .browser { overflow: hidden; border: 2px solid var(--ink); border-top-width: 1.5rem; border-bottom: 0; border-radius: 8px 8px 0 0; }
 .browser img { width: 100%; }
-
-/* About */
 
 .about { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 1rem var(--gutter); }
 .about-text { max-width: 64ch; }
@@ -46,9 +41,6 @@ h1 { margin: 0 0 1.25rem; font-size: clamp(2.5rem, 7.5vw, 5.5rem); letter-spacin
 
 .history { margin-top: clamp(3rem, 6vw, 4.5rem); }
 
-/* How it works */
-
-/* Layer boxes need the darker shade here, accent text keeps AA contrast on it */
 .layers-on-base { --layer-bg: #DDD5D2; --accent: #475A77; }
 
 .parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem; margin: 0; padding: 0; list-style: none; }
@@ -60,8 +52,6 @@ h1 { margin: 0 0 1.25rem; font-size: clamp(2.5rem, 7.5vw, 5.5rem); letter-spacin
 
 .parts li + li::before { content: "→"; position: absolute; top: 50%; left: -3rem; width: 3rem; text-align: center; transform: translateY(-50%); font: 500 1.75rem/1 var(--font-mono); color: var(--accent); }
 
-/* Video with screenshots stacked to the same height next to it */
-
 .media { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .video { grid-row: 1 / -1; width: 100%; aspect-ratio: 16 / 9; }
 .video iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: var(--radius); }
@@ -72,8 +62,6 @@ h1 { margin: 0 0 1.25rem; font-size: clamp(2.5rem, 7.5vw, 5.5rem); letter-spacin
 .media-portrait { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 1rem var(--gutter); }
 .media-portrait .media { display: block; }
 .media-portrait .video { width: min(100%, 20rem); aspect-ratio: 9 / 16; }
-
-/* Next project */
 
 .stack { padding-bottom: calc(var(--section-pad) - 3rem); }
 

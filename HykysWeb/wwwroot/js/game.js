@@ -1,6 +1,5 @@
-// Runs Unity web builds. Event delegation keeps it working after Blazor enhanced navigation.
 (() => {
-    let game = null; // { root, canvas, instance }
+    let game = null;
 
     const setState = (root, state) => root.setAttribute("data-state", state);
 
@@ -62,7 +61,6 @@
                 productVersion: build,
                 cacheControl: () => "immutable",
                 showBanner: (message, type) => console[type === "error" ? "error" : "warn"](message),
-                // "Quit" in the game menu leads back to the start button
                 onQuit: () => close(current, "idle")
             }, (value) => { progress.value = Math.min(1, value / 0.9 / share); });
         } catch (error) {
@@ -105,7 +103,6 @@
         }, true);
     }
 
-    // The back button still uses enhanced navigation
     Blazor.addEventListener("enhancedload", () => {
         if (game && !game.canvas.isConnected) location.reload();
     });

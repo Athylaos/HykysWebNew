@@ -1,6 +1,5 @@
 namespace HykysWeb.Data;
 
-/// <summary>Time spans written out in Czech.</summary>
 public static class CzechTime
 {
     public static string Between(DateOnly from, DateOnly to)

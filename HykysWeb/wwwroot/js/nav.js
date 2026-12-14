@@ -1,4 +1,3 @@
-// Mobile menu. Event delegation keeps it working after Blazor enhanced navigation.
 (() => {
     const header = () => document.querySelector("[data-nav]");
     const toggle = () => document.querySelector("[data-nav-toggle]");

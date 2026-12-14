@@ -2,8 +2,6 @@ h1, h2, h3 { font-family: var(--font-mono); }
 
 h2 { letter-spacing: -0.06em; }
 
-/* Hero: one-line name, completion popup under its dot, portrait on the right */
-
 .hero-inner {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 15rem minmax(0, 19rem);
@@ -54,7 +52,6 @@ h1 {
     text-decoration: none;
 }
 
-/* First item is preselected, the selection then follows the pointer or focus */
 .complete a:first-child,
 .complete a:hover,
 .complete a:focus-visible { background: var(--accent); color: var(--on-accent); }
@@ -76,8 +73,6 @@ h1 {
 
 .facts dt { color: var(--muted); }
 .facts dd { margin: 0.2rem 0 0; }
-
-/* What I do: name, brace, contents */
 
 .scope {
     display: grid;
@@ -101,8 +96,6 @@ h1 {
 .scope-body p { max-width: 58ch; margin-bottom: 1.5rem; color: var(--ink-2); }
 
 .route ul, .parts { margin: 0; padding: 0; list-style: none; }
-
-/* Route from the internet to the home server, splits into two gates */
 
 .route { display: grid; grid-template-columns: 8.5rem 2.75rem minmax(0, 1fr) 2.75rem minmax(0, 1.35fr); align-items: center; }
 .gates { display: grid; grid-template-rows: 1fr 1fr; gap: 1rem; align-self: stretch; align-content: center; }
@@ -141,8 +134,6 @@ h1 {
 .shots img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); margin-bottom: 0.6rem; }
 .shots strong { display: block; font-weight: 600; }
 .shots span { display: block; font-size: 0.9375rem; color: var(--ink-2); }
-
-/* About: version-control graph, school runs as a parallel branch */
 
 .about-inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem var(--gutter); }
 .about-inner h2 { align-self: start; position: sticky; top: calc(var(--header-h) + 2rem); }

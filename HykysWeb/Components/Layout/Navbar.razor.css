@@ -40,7 +40,6 @@
 
         .nav-links ::deep .nav-link:hover { color: var(--ink); }
 
-        /* active = weight + underline, not colour alone */
         .nav-links ::deep .nav-link.active {
             color: var(--ink);
             font-weight: 550;
@@ -50,7 +49,6 @@
 .nav-toggle { display: none; }
 
 @media (max-width: 720px) {
-    /* not sticky on phones: gives the screen back to the content */
     .nav { position: relative; }
 
     .nav-toggle {

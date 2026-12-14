@@ -358,7 +358,6 @@ public static class ProjectCatalog
     public static Project? Find(string slug) =>
         All.FirstOrDefault(p => string.Equals(p.Slug, slug, StringComparison.OrdinalIgnoreCase));
 
-    /// <summary>Project after the given one, wraps around at the end.</summary>
     public static Project Next(Project project) =>
         All[(All.ToList().IndexOf(project) + 1) % All.Count];
 }

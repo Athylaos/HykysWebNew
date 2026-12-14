@@ -4,7 +4,6 @@ public sealed record TechItem(string Name, string? Note = null);
 
 public sealed record TechGroup(string Name, IReadOnlyList<TechItem> Items);
 
-/// <summary>Technologies listed on the home page, the note says where they are used.</summary>
 public static class TechStack
 {
     public static IReadOnlyList<TechGroup> All { get; } =

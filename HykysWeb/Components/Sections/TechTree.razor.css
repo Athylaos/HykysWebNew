@@ -1,6 +1,5 @@
 .tree { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); column-gap: 3rem; }
 
-/* Rows are shared between neighbours, so items line up even when a note wraps */
 .folder { display: grid; grid-row: span var(--rows); grid-template-rows: subgrid; padding-bottom: 3rem; }
 
 h3 { margin: 0; font-family: var(--font-mono); font-size: 1.375rem; letter-spacing: -0.05em; }
@@ -9,7 +8,6 @@ ul { display: grid; grid-row: span calc(var(--rows) - 1); grid-template-rows: su
 
 li { position: relative; padding: 0.6rem 0 0 1.75rem; line-height: 1.4; }
 
-/* Tree lines: vertical trunk and a short branch to every item */
 li::before, li::after { content: ""; position: absolute; left: 0; background: var(--accent); }
 li::before { top: 0; bottom: 0; width: 2px; }
 li:last-child::before { bottom: auto; height: 1.3rem; }

@@ -17,7 +17,6 @@
 
     private static bool IsExternal(ProjectLink link) => link.Kind is LinkKind.Live or LinkKind.Source;
 
-    // Run triangle, download arrow, branch
     private static string Icon(LinkKind kind) => kind switch
     {
         LinkKind.Live or LinkKind.Play => "M4 2.5 L13 8 L4 13.5 Z",

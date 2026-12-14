@@ -1,5 +1,3 @@
-/* Layers: the shared project stands next to both the client and the API */
-
 .layers {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 18rem;

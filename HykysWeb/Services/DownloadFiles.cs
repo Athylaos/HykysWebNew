@@ -7,10 +7,6 @@ public static class DownloadFiles
 {
     private const string Compressed = ".br";
 
-    /// <summary>
-    /// Serves installers and web builds of games at /files. They live outside the repo and outside wwwroot,
-    /// so a publish never overwrites them. When "name.br" lies next to "name", browsers get the compressed one.
-    /// </summary>
     public static void UseDownloadFiles(this WebApplication app)
     {
         var path = app.Configuration["Files:Path"];

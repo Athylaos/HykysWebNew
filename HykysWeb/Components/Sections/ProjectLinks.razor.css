@@ -1,5 +1,3 @@
-/* One control split into segments, like the run button of an IDE */
-
 .links { display: inline-flex; flex-wrap: wrap; overflow: hidden; border: 1px solid var(--accent); border-radius: var(--radius); }
 
 a { display: inline-flex; flex: 1 0 auto; align-items: center; gap: 0.65rem; padding: 0.8rem 1.2rem; font: 600 1rem/1.25 var(--font-mono); letter-spacing: -0.03em; white-space: nowrap; transition: background-color .15s ease-out; }

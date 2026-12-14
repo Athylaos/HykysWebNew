@@ -4,7 +4,6 @@ h1, h2 { font-family: var(--font-mono); }
 
 h1 { margin-bottom: 1.5rem; font-size: clamp(2.5rem, 12vw, 6.75rem); letter-spacing: -0.085em; white-space: nowrap; }
 
-/* Registered as an integer so the number can be animated from 1 to --count */
 @property --shown { syntax: "<integer>"; inherits: false; initial-value: 1; }
 
 .count {
@@ -16,7 +15,6 @@ h1 { margin-bottom: 1.5rem; font-size: clamp(2.5rem, 12vw, 6.75rem); letter-spac
     margin-left: 0.08em;
     color: var(--accent);
     counter-reset: shown var(--shown);
-    /* The number changes halfway through each step, so the bumps start half a step later */
     animation:
         count-up calc(var(--step) * var(--steps)) 0.25s linear backwards,
         bump var(--step) calc(0.25s + var(--step) / 2) ease-out var(--steps);
@@ -42,10 +40,8 @@ h2 a { color: var(--ink); }
     text-underline-offset: 0.18em;
 }
 
-/* The whole project is clickable through its name */
 h2 a::before { content: ""; position: absolute; z-index: 1; inset: 0; }
 
-/* Text caret shows which project is selected */
 h2 a::after {
     content: "";
     display: inline-block;
@@ -65,8 +61,6 @@ h2 a::after {
 
 .flagship { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem 3rem; align-items: center; }
 .flagship h2 { font-size: clamp(2.5rem, 5vw, 3.75rem); line-height: 1; }
-
-/* Wide and narrow projects swap sides in every row */
 
 .project-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(3.5rem, 7vw, 5.5rem) 2.5rem; }
 .project-grid > .project { grid-column: span 5; }
